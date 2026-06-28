@@ -1,0 +1,32 @@
+{
+  "name": "ai-image-generator",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "dev:api": "node --watch server/index.mjs",
+    "dev:client": "vite --host 0.0.0.0",
+    "api": "node server/index.mjs",
+    "build": "tsc -b && vite build",
+    "package:check": "node scripts/validate-figma-package.mjs",
+    "plugin:typecheck": "tsc -p figma-plugin/tsconfig.json --noEmit",
+    "plugin:build": "npm run plugin:typecheck && node scripts/build-figma-plugin.mjs",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@figma/plugin-typings": "^1.117.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}
